@@ -1,0 +1,276 @@
+body {
+  background-image: url("../img_fondo/fondo_madera1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: Garamond;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden;
+}
+
+/* =========================
+  CARRUSEL PRINCIPAL
+========================= */
+
+#carouselExampleInterval {
+  width: 100%;
+  margin: 0 auto;
+}
+
+#carouselExampleInterval img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* =========================
+  MENÚ
+========================= */
+
+#menu_1 {
+  background-image: url("../img_fondo/fondo_menu1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: Garamond;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  overflow: visible;
+}
+
+#menu_1 .row {
+  max-width: 100%;
+}
+
+/* =========================
+  TÍTULOS
+========================= */
+
+#titulo_menu {
+  color: rgb(223, 129, 41);
+  font-size: clamp(5rem, 16vw, 500rem);
+  font-family: 'Great Vibes', cursive;
+}
+
+#subtitulo_menu {
+  font-size: clamp(4rem, 8vw, 500rem);
+}
+
+#categorias {
+  color: rgb(223, 129, 41);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+  BANNERS
+========================= */
+
+.banner-lateral {
+  position: sticky;
+  top: 20px;
+
+  width: 100%;
+  height: 90vh;
+
+  object-fit: cover;
+}
+
+/* =========================
+  PRODUCTOS
+========================= */
+
+.producto {
+  position: relative;
+  cursor: pointer;
+}
+
+.card-hover {
+  position: absolute;
+
+  left: 80%;
+  bottom: auto;
+  bottom: 20%;
+
+  width: 250px;
+  max-width: 90vw;
+
+  background: white !important;
+  border-radius: 15px !important;
+  overflow: hidden;
+
+  visibility: hidden;
+  opacity: 0;
+
+  transform: translate(-50%, 10px) scale(.95);
+
+  transition:
+    opacity .15s ease,
+    transform .15s ease,
+    visibility .15s ease;
+
+  z-index: 9999;
+
+  pointer-events: none;
+}
+
+.producto:hover .card-hover {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, 0) scale(1);
+
+  pointer-events: auto;
+}
+
+.producto .card-pro {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 8px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.producto .card-pro:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.10),
+    0 10px 25px rgba(0, 0, 0, 0.12);
+
+  background-color: #fff;
+}
+
+/* =========================
+  FUENTES
+========================= */
+
+.font-f {
+  font-family: 'Great Vibes', cursive !important;
+}
+
+/* =========================
+  BORDES
+========================= */
+
+#border {
+  width: 100%;
+  height: 3px;
+
+  margin: 30px 0;
+
+  background: linear-gradient(to right,
+      transparent 0%,
+      #b5b5b5 10%,
+      #8f8f8f 50%,
+      #b5b5b5 90%,
+      transparent 100%);
+
+  opacity: .8;
+  border-radius: 50px;
+}
+
+.linea {
+  width: 75%;
+  height: 3px;
+
+  background-color: rgb(223, 129, 41);
+
+  opacity: 1;
+}
+
+/* =========================
+  RESPONSIVE
+========================= */
+
+@media (max-width: 767.98px) {
+
+  #titulo_menu {
+    font-size: clamp(4rem, 18vw, 7rem);
+  }
+
+  #subtitulo_menu {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+
+  #menu_1 {
+    width: 100%;
+  }
+
+  .card-hover {
+    width: 230px;
+  }
+}
+
+/* * {
+  outline: 1px solid red;
+} */
+
+.producto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 5px 15px;
+  margin-top: 10px;
+  box-sizing: border-box;
+}
+
+.producto {
+  position: relative;
+  cursor: pointer;
+
+  flex: 1;
+  min-width: 0;
+
+  text-align: left;
+}
+
+.precio {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: 10px;
+}
+
+.producto .card-pro {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+
+  .producto-row {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .producto {
+    padding-right: 5px;
+  }
+
+  .precio {
+    margin-left: 5px;
+  }
+
+}
